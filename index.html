@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111827"><title>CS & AI Academy</title><link rel="manifest" href="manifest.json">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#0b1120;color:#eef2ff}
+header{padding:22px 18px;background:linear-gradient(135deg,#1e3a8a,#312e81);position:sticky;top:0;z-index:2}
+header h1{margin:0;font-size:22px}header p{margin:6px 0 0;color:#c7d2fe;font-size:13px}
+main{max-width:850px;margin:auto;padding:16px}.card{background:#172033;border:1px solid #27344a;border-radius:16px;padding:16px;margin:12px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap}.stat{flex:1;min-width:120px}.muted{color:#a5b4c8;font-size:13px}
+button,select{border:0;border-radius:10px;padding:11px 13px;background:#3b82f6;color:white;font-weight:650;cursor:pointer}
+button.secondary{background:#263449;color:#e5e7eb}button:disabled{opacity:.45}
+nav{display:flex;gap:8px;overflow:auto;padding:4px 0 12px}nav button{white-space:nowrap}
+h2{font-size:18px}h3{font-size:16px}.progress{height:8px;background:#334155;border-radius:9px;overflow:hidden}.progress div{height:100%;background:#60a5fa;width:0}
+.lesson{padding:12px;background:#111827;border-radius:12px;margin:9px 0}.lesson small{color:#a5b4c8}
+input[type=radio]{accent-color:#60a5fa}label{display:block;padding:9px 4px}#content{min-height:50vh}
+</style></head><body>
+<header><h1>🎓 CS & AI Academy</h1><p>Computer Science • Software Engineering • AI | 2027–2030</p></header>
+<main><nav><button onclick="show('home')">Home</button><button onclick="show('batch')">Batch</button><button onclick="show('dpp')">DPP / Quiz</button><button onclick="show('progress')">Progress</button><button onclick="show('notes')">Notes</button></nav>
+<div id="content"></div><footer class="muted" style="padding:20px;text-align:center">Your personal learning classroom • Progress saved on this device</footer></main>
+<script>
+const syllabus=[
+{year:"Year 1 — Foundations",months:[
+["April 2027","Computer fundamentals & how computers work"],["May","Python: variables, types, input/output"],["June","Conditions, loops & logic"],["July","Strings, lists, tuples, sets, dictionaries"],["August","Functions, modules & recursion basics"],["September","Files, exceptions & debugging"],["October","Object-oriented programming"],["November","Algorithms, flowcharts & pseudocode"],["December","Binary, Boolean logic & digital circuits"],["January 2028","Git, GitHub, command line & Linux"],["February","Data structures, searching & sorting"],["March","Revision & foundation project"]]},
+{year:"Year 2 — Software Engineering",months:[
+["April 2028","HTML & web structure"],["May","CSS & responsive design"],["June","JavaScript fundamentals"],["July","DOM, events & async basics"],["August","TypeScript"],["September","React"],["October","Python backend & APIs"],["November","SQL & PostgreSQL"],["December","Authentication & security basics"],["January 2029","Testing & debugging"],["February","Docker, deployment & CI/CD"],["March","Full-stack project"]]},
+{year:"Year 3 — Advanced & AI",months:[
+["April 2029","Algorithms & complexity"],["May","Advanced data structures & graphs"],["June","Operating systems"],["July","Computer architecture"],["August","Networks & distributed systems"],["September","AI mathematics"],["October","Data science: NumPy & Pandas"],["November","Machine learning"],["December","Deep learning & PyTorch"],["January 2030","LLMs, embeddings & RAG"],["February","Mobile development: Flutter"],["March–April 1","AI product, deployment & final project"]]}];
+const lessons=[
+{title:"Lecture 01: How Computers Work",desc:"A computer is an electronic machine that receives input, processes it according to instructions, stores information and produces output. The CPU executes instructions. Memory temporarily holds data in use; storage keeps files for longer. Software gives the computer instructions.",quiz:[["Which part executes most program instructions?","CPU","Monitor","Keyboard",0],["Which is generally long-term storage?","RAM","SSD","CPU",1],["What is the basic input-process-output idea?","A way to describe computer operation","A programming language","A file type",0]]},
+{title:"Lecture 02: What is Programming?",desc:"Programming means writing instructions that a computer can execute. A program is a set of instructions. A programming language provides rules and vocabulary for expressing them. Python is a beginner-friendly language used in automation, web development, data science and AI.",quiz:[["Programming is mainly…","Decorating a computer","Writing executable instructions","Only drawing",1],["Python is…","A programming language","A CPU","A database",0]]}
+];
+let state=JSON.parse(localStorage.getItem("academyState")||'{"done":[],"scores":[],"notes":""}');
+function save(){localStorage.setItem("academyState",JSON.stringify(state))}
+function show(page){let c=document.getElementById('content');
+if(page==='home'){c.innerHTML=`<div class="card"><h2>Welcome to your classroom</h2><p>Course start: 1 April 2027</p><p class="muted">A structured 3-year engineering learning path.</p><div class="row"><div class="card stat"><b>${state.done.length}</b><p class="muted">Lessons completed</p></div><div class="card stat"><b>${state.scores.length}</b><p class="muted">Quiz attempts</p></div></div><h3>Course progress</h3><div class="progress"><div style="width:${Math.min(100,state.done.length/36*100)}%"></div></div><p class="muted">${Math.round(Math.min(100,state.done.length/36*100))}% of listed monthly milestones</p></div><div class="card"><h2>Continue learning</h2>${lessons.map((l,i)=>`<div class="lesson"><b>${l.title}</b><p class="muted">${l.desc.slice(0,105)}…</p><button onclick="lesson(${i})">Open lecture</button></div>`).join('')}</div><div class="card"><h3>Install on tablet</h3><p class="muted">Once hosted on HTTPS, open this website in Chrome, tap ⋮ and choose “Install app” or “Add to Home screen”.</p></div>`}
+if(page==='batch'){c.innerHTML=`<div class="card"><h2>3-year syllabus</h2>${syllabus.map(y=>`<h3>${y.year}</h3>${y.months.map(m=>`<div class="lesson"><b>${m[0]}</b><div class="muted">${m[1]}</div></div>`).join('')}`).join('')}</div>`}
+if(page==='dpp'){c.innerHTML=`<div class="card"><h2>Daily Practice</h2><p>Open a lesson to take its practice quiz. Quiz results are saved on this device.</p>${lessons.map((l,i)=>`<div class="lesson">${l.title}<p><button onclick="lesson(${i})">Practice</button></p></div>`).join('')}</div>`}
+if(page==='progress'){c.innerHTML=`<div class="card"><h2>Progress dashboard</h2><p>Completed lessons: <b>${state.done.length}</b></p><p>Quiz attempts: <b>${state.scores.length}</b></p>${state.scores.map(s=>`<div class="lesson">${s.name}: <b>${s.score}/${s.total}</b> • ${s.date}</div>`).join('')||'<p class="muted">Your quiz history will appear here.</p>'}</div>`}
+if(page==='notes'){c.innerHTML=`<div class="card"><h2>Study notes</h2><p class="muted">Notes are saved locally on this device.</p><textarea id="note" style="width:100%;min-height:250px;padding:12px;border-radius:12px;background:#0b1120;color:white;border:1px solid #374151" placeholder="Write your notes…">${state.notes||''}</textarea><p><button onclick="state.notes=document.getElementById('note').value;save();alert('Notes saved on this device')">Save notes</button></p></div>`}
+}
+function lesson(i){let l=lessons[i],c=document.getElementById('content');c.innerHTML=`<div class="card"><button class="secondary" onclick="show('home')">← Back</button><h2>${l.title}</h2><p>${l.desc}</p><h3>Quick practice</h3><form id="quiz">${l.quiz.map((q,j)=>`<div class="lesson"><b>${j+1}. ${q[0]}</b>${q.slice(1,3).map((a,k)=>`<label><input type="radio" name="q${j}" value="${k}"> ${a}</label>`).join('')}<label><input type="radio" name="q${j}" value="2"> ${q[3]}</label></div>`).join('')}<button type="button" onclick="grade(${i})">Submit quiz</button></form><p id="result"></p><button class="secondary" onclick="complete(${i})">${state.done.includes(i)?'Lesson completed ✓':'Mark lesson complete'}</button></div>`}
+function grade(i){let l=lessons[i],f=document.getElementById('quiz'),score=0; l.quiz.forEach((q,j)=>{let a=f.querySelector(`input[name=q${j}]:checked`);if(a&&Number(a.value)===q[4])score++});state.scores.push({name:l.title,score,total:l.quiz.length,date:new Date().toLocaleDateString()});save();document.getElementById('result').innerHTML=`<b>Score: ${score}/${l.quiz.length}</b> — ${score===l.quiz.length?'Excellent!': 'Review the lesson and try again.'}`}
+function complete(i){if(!state.done.includes(i))state.done.push(i);save();show('home')}
+show('home');
+</script></body></html>
